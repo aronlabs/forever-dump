@@ -1,0 +1,40 @@
+## Interface: 16001
+## Title: ForeverDump
+## Notes: Exports character state into SavedVariables for AI assistants, MCP servers, and external tools. Slash: /fd or /foreverdump
+## Author: Aron
+## Version: 1.0.0
+## OptionalDeps: ForeverLevelingBiS
+## SavedVariables: ForeverDumpDB
+## SavedVariablesPerCharacter: ForeverDumpCharDB
+
+Util.lua
+ForeverDump.lua
+Options.lua
+Collectors/Identity.lua
+Collectors/Stats.lua
+Collectors/Pet.lua
+Collectors/PvP.lua
+Collectors/Equipment.lua
+Collectors/GearBiS.lua
+Collectors/Bags.lua
+Collectors/Bank.lua
+Collectors/Mail.lua
+Collectors/Quests.lua
+Collectors/Spells.lua
+Collectors/Talents.lua
+Collectors/Skills.lua
+Collectors/Recipes.lua
+Collectors/Reputation.lua
+Collectors/Currency.lua
+Collectors/ActionBars.lua
+Collectors/Macros.lua
+Collectors/Bindings.lua
+Collectors/Social.lua
+Collectors/Lockouts.lua
+Collectors/Auras.lua
+Collectors/Travel.lua
+Collectors/Collections.lua
+Collectors/Settings.lua
+Collectors/Combat.lua
+Collectors/ApiProbe.lua
+Collectors/Trainer.lua

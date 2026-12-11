@@ -1,0 +1,18 @@
+name: Lua 5.1 Check & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Syntax check
+        run: luac5.1 -p ForeverDump/*.lua ForeverDump/Collectors/*.lua
+      - name: Run standalone unit tests
+        run: lua5.1 tests/test_addon.lua
