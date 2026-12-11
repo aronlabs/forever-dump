@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Lua 5.1 & zip
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 zip
+
+      - name: Syntax check & unit tests
+        run: |
+          luac5.1 -p ForeverDump/*.lua ForeverDump/Collectors/*.lua
+          lua5.1 tests/test_addon.lua
+
+      - name: Package addon zip
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          zip -r "dist/ForeverDump-${TAG}.zip" ForeverDump
+          (cd dist && sha256sum "ForeverDump-${TAG}.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 -c '
+          import os, re
+          tag = os.environ["TAG"]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"(?ms)^## {re.escape(tag)}\b.*?(?=^## |\Z)", text)
+          body = m.group(0).strip() if m else f"Release {tag}"
+          body += "\n\n### Install\nUnzip `ForeverDump-" + tag + ".zip` into `<WoW Install>/_forever_/Interface/AddOns/` (or install directly from `https://github.com/aronlabs/forever-dump` in WoWForge).\n"
+          open("release-notes.md", "w", encoding="utf-8").write(body)
+          '
+          gh release create "${TAG}" \
+            "dist/ForeverDump-${TAG}.zip" \
+            dist/SHA256SUMS.txt \
+            --title "ForeverDump ${TAG}" \
+            --notes-file release-notes.md
